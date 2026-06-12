@@ -1,0 +1,50 @@
+******* Styling ******* 
+
+There is a global.css file in next.js projects to define css rules for all routes in
+the app, the best practice is to load it in the layout.tsx to be on the top level component.
+
+******* Font and Images ******* 
+
+Fonts can affect performance because they should get fetched and loaded that is why it is important
+to optimize them. Cumulative layout shift is a metric used by google to evaluate performance and 
+user experience of a website. Layout shift happens when website is first loaded with the fallback
+or system font and then custom font gets loaded and layout components shift around it.
+
+Next.js automatically optimize fonts if you use "next/font" in a way that it is loaded at build 
+time and host with other static assets to the browser so that no extra network request is sent
+from client to fetch the font. It is better to add the "antialiased" class with your font class 
+in the body tag, it smooths out the font.
+
+If a font is variable font it has all the range of font weights so we do not have to add weight 
+object when loading the font, but if its non-variable we have to specify weights when loading.
+
+Next.js server static assets like images under /public folder. The <Image> component is an extension
+of the HTML <img> tag and comes with automatic image optimizations such as :
+
+1- Prevent layout shift when image it loaded. 
+2- Resizing images according to device view port. 
+3- Lazy loading images by default as the image enter the view port. 
+4- Serving images in modern formats such as WebP and AVIF. 
+
+When specifying width and height of images, the aspect ratio must be identical to the original
+image. These valeus are not size of the image rendered, but instead the size of the actual image
+file used to understand the aspect ratio. The actual size is determined by the css.
+
+******* Routing *******
+
+page.tsx is a special Next.js file that exports a react component to be shown in that path.
+In Next.js you can create a layout.tsx file to create UI that is shared between multiple
+pages under a path. The layout component always receives children prop, the children are all 
+pages that lives under that specific path, the layout wraps all of them. 
+
+One of the best usecase of layout is for navigation because only the page components rerender on 
+user interaction not the layout. This is called "partial rendering" which preserve client side
+react state in the layout when transitioning between pages. Root layout is the necessary component of any Next.js app, the components used in the root layout
+are shared between all pages in the app.
+
+The <Link> component is used in Next.js to navigate between pages of the app in a very optimized 
+way. To improve nagivation Next.js automatically split the code by route segment. This makes pages
+become isolated, so that if a page throws an error the rest of the application will work. In 
+production, when Link component appear in the browser view port, Next.js automatically pre-fetch 
+the code for the linked route in the background. By the time user click on it the page is already
+loaded which makes navigation much smoother.
